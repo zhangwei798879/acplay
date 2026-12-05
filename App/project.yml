@@ -14,7 +14,7 @@ settings:
     CODE_SIGN_STYLE: Automatic
     SWIFT_VERSION: "5.0"
     MARKETING_VERSION: "1.0"     # 首发；须与 App Store Connect 里的版本号 1.0 一致（12-04 从 1.0.0 改）
-    CURRENT_PROJECT_VERSION: "2"   # 构建号：1 = tvOS 首个上传（12-05）；iOS 的 1 被上传校验拒了，iOS 从 2 起
+    CURRENT_PROJECT_VERSION: "3"   # 构建号：tvOS 1、iOS 2 已上传（12-05）；12-05 关于页补源码与隐私链接后 iOS / tvOS 都用 3
     PRODUCT_NAME: AnyPlay
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES
     SWIFT_EMIT_LOC_STRINGS: YES

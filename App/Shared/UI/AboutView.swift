@@ -4,8 +4,16 @@ import SwiftUI
 struct AboutView: View {
     var onDone: () -> Void
 
-    /// 仓库公开后填上（AGPL 要求向用户提供源代码）；上架前必须有
-    static let sourceURL: String? = nil
+    /// 公开源代码（AGPL 要求向用户提供源代码；12-05 仓库已公开）
+    static let sourceURL = "https://github.com/zhangwei798879/acplay"
+    /// 隐私政策、支持页（GitHub Pages，英 / 法 / 西 / 中各一份；按界面语言打开对应页面）
+    private static let site = "https://zhangwei798879.github.io/acplay/"
+
+    private static func page(_ name: String) -> URL {
+        let lang = Bundle.main.preferredLocalizations.first ?? "en"
+        let suffix = lang.hasPrefix("fr") ? "-fr" : lang.hasPrefix("es") ? "-es" : lang.hasPrefix("zh") ? "-zh" : ""
+        return URL(string: site + name + suffix + ".html")!
+    }
 
     @State private var showLicenses = false
 
@@ -14,11 +22,20 @@ struct AboutView: View {
             Text("关于 ACPlay").font(.title).bold()
             Text("版本 \(Diagnostics.appVersion)").foregroundStyle(.secondary)
             Text("ACPlay 是开源软件，以 GNU Affero 通用公共许可证 3.0（AGPL-3.0）发布。串流协议基于开源项目 chiaki-ng。")
-            Text(Self.sourceURL.map { String(localized: "源代码：\($0)") } ?? String(localized: "源代码将在正式发布时公开。"))
+            Text("源代码已公开：\(Self.sourceURL)")
                 .foregroundStyle(.secondary)
+            #if os(tvOS)
+            // Apple TV 没有浏览器，直接显示网址
+            Text("隐私政策：\(Self.page("privacy").absoluteString)").font(.footnote).foregroundStyle(.secondary)
+            Text("支持：\(Self.page("support").absoluteString)").font(.footnote).foregroundStyle(.secondary)
+            #endif
             Text("ACPlay 与 Sony Interactive Entertainment 无关，也未获其认可。PlayStation、PS4、PS5 是其各自所有者的商标。")
                 .font(.footnote).foregroundStyle(.secondary)
             HStack(spacing: 24) {
+                #if !os(tvOS)
+                Link("隐私政策", destination: Self.page("privacy"))
+                Link("支持", destination: Self.page("support"))
+                #endif
                 Button("开源许可") { showLicenses = true }
                 Button("完成") { onDone() }
             }
