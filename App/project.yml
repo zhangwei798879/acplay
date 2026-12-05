@@ -1,0 +1,169 @@
+# 用 XcodeGen 生成 Xcode 工程：cd App && xcodegen generate
+# 生成的 AnyPlay.xcodeproj 不入库，以本文件为准。
+name: AnyPlay
+options:
+  developmentLanguage: en      # 首发欧美；不支持的系统语言回退到英语
+  deploymentTarget:
+    tvOS: "17.0"
+    iOS: "17.0"
+    macOS: "14.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    DEVELOPMENT_TEAM: EXY3732H85        # 付费团队（11-28 起）；不要再用免费个人团队 33A98HVXXQ（release/IOS_BUNDLE_ID_CHANGE.md）
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"   # 首发（release/CODE_CHANGES_FOR_LAUNCH.md 第 2 项）
+    CURRENT_PROJECT_VERSION: "1"
+    PRODUCT_NAME: AnyPlay
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+    # 正式包名。安卓暂时仍是 com.example.anyplay，安卓上架时再改
+    # 11-28：com.zhangwei.acplay 被免费个人团队占着，付费团队注册不了，改用 .ios（显式 ID，iOS / tvOS / macOS 共用才能通用购买）。
+    # 内购 ID 仍是 com.zhangwei.acplay.pro / .trial7，不用跟包名一致
+    PRODUCT_BUNDLE_IDENTIFIER: com.zhangwei.acplay.ios
+    SWIFT_OBJC_BRIDGING_HEADER: Shared/Bridge/AnyPlay-Bridging-Header.h
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    # 上游 chiaki/mbedtls 头文件的文档注释与旧式声明告警，与本项目无关
+    CLANG_WARN_DOCUMENTATION_COMMENTS: NO
+    CLANG_WARN_STRICT_PROTOTYPES: NO
+
+# 三个平台共用的 Info.plist 键
+_commonInfo: &commonInfo
+  CFBundleDisplayName: ACPlay          # 各语言名称见 Shared/Resources/InfoPlist.xcstrings
+  CFBundleShortVersionString: $(MARKETING_VERSION)
+  CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+  LSApplicationCategoryType: public.app-category.games   # iOS/macOS 游戏模式
+  GCSupportsGameMode: true
+  NSLocalNetworkUsageDescription: ACPlay looks for your game console on your local network and connects to it.
+  GCSupportsControllerUserInteraction: true
+  NSBonjourServices: [_anyplay._tcp, _nvstream._tcp]    # 手机把 PSN Account ID 发给 Apple TV；查找局域网里的 Sunshine
+  GCSupportedGameControllers:
+    - ProfileName: ExtendedGamepad
+    - ProfileName: MicroGamepad
+  # 家里 NAS 上的 ACPlay 网关是 HTTP，地址由用户填（内网 IP / 域名都有）。只能单独用这一个键：
+  # 同时加 NSAllowsLocalNetworking 等例外时它会被忽略（苹果文档）。Jellyfin Swiftfin、Home Assistant、
+  # Moonlight 的 iOS 版都是这样配置并上架的。送审理由：连接用户自己家里、无法升级为 HTTPS 的设备（11-15 调研）
+  NSAppTransportSecurity:
+    NSAllowsArbitraryLoads: true
+
+# 扫码添加网关的 acplay:// 链接（iOS / macOS）；之前直接写在 Info.plist 里，xcodegen 重新生成会被抹掉（11-20）
+_urlTypes: &urlTypes
+  - CFBundleURLName: com.anyplay.gateway
+    CFBundleURLSchemes: [acplay]
+
+_commonDeps: &commonDeps
+  - framework: ../build/ChiakiCore.xcframework   # 先运行 ChiakiCore/build-apple.sh
+    embed: false
+  - framework: ../build/MoonlightCore.xcframework   # PC 串流；先运行 ThirdParty/build-moonlight.sh
+    embed: false
+  - sdk: Security.framework
+  - sdk: SystemConfiguration.framework
+  - sdk: CoreFoundation.framework
+
+targets:
+  AnyPlay-tvOS:
+    type: application
+    platform: tvOS
+    sources: [Shared, tvOS/Assets.xcassets]
+    dependencies: *commonDeps
+    settings:
+      base:
+        ASSETCATALOG_COMPILER_APPICON_NAME: "App Icon & Top Shelf Image"   # Tools/icons/make-icons.py 生成
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        TARGETED_DEVICE_FAMILY: "3"
+    info:
+      path: tvOS/Info.plist
+      properties:
+        <<: *commonInfo
+        UILaunchScreen: {}
+        UIUserInterfaceStyle: Dark
+        UIRequiredDeviceCapabilities: [arm64]
+
+  AnyPlay-iOS:
+    type: application
+    platform: iOS
+    sources: [Shared, iOS/Assets.xcassets]
+    dependencies: *commonDeps
+    settings:
+      base:
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon   # Tools/icons/make-icons.py 生成
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        TARGETED_DEVICE_FAMILY: "1,2"          # iPhone + iPad
+    info:
+      path: iOS/Info.plist
+      properties:
+        <<: *commonInfo
+        UILaunchScreen: {}
+        UIUserInterfaceStyle: Dark
+        UIRequiredDeviceCapabilities: [arm64]
+        UIRequiresFullScreen: false
+        # iPad 外接鼠标 / 触控板按"指针"上报（区分于手指），串流电脑时用来做绝对位置和右键
+        UIApplicationSupportsIndirectInputEvents: true
+        # 在"文件"App 里显示 AnyPlay 的文件夹：反馈文件可以在这里找到，开发时也用来从手机取延迟测试视频
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        NSCameraUsageDescription: ACPlay uses the camera to scan the remote connection QR code shown on your other device.
+        CFBundleURLTypes: *urlTypes
+
+  AnyPlay-macOS:
+    type: application
+    platform: macOS
+    sources: [Shared, macOS/Assets.xcassets]
+    dependencies: *commonDeps
+    settings:
+      base:
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon   # Tools/icons/make-icons.py 生成
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_IDENTITY: "-"                 # 本机运行签名；分发前再定
+        ARCHS: arm64                            # ChiakiCore 只编了 arm64（docs/BUILD.md）
+        ENABLE_HARDENED_RUNTIME: NO
+    info:
+      path: macOS/Info.plist
+      properties:
+        <<: *commonInfo
+        NSRequiresAquaSystemAppearance: false
+        CFBundleURLTypes: *urlTypes
+
+  # 核心逻辑单元测试，跑在 macOS 上（说明书第 8 节）
+  AnyPlayTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources: [Tests]
+    dependencies:
+      - target: AnyPlay-macOS
+    settings:
+      base:
+        CODE_SIGN_IDENTITY: "-"
+        ARCHS: arm64
+        PRODUCT_NAME: AnyPlayTests
+        PRODUCT_BUNDLE_IDENTIFIER: com.zhangwei.acplay.ios.tests
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/AnyPlay.app/Contents/MacOS/AnyPlay
+        BUNDLE_LOADER: $(TEST_HOST)
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  AnyPlay-macOS:
+    build:
+      targets:
+        AnyPlay-macOS: all
+        AnyPlayTests: [test]
+    run:
+      storeKitConfiguration: StoreKit/ACPlay.storekit   # 本地测试内购，不需要付费开发者账号（上架清单第 5 项）
+    test:
+      targets: [AnyPlayTests]
+  # 从 Xcode 运行时用本地内购配置；正式包里不带这个文件
+  AnyPlay-iOS:
+    build:
+      targets:
+        AnyPlay-iOS: all
+    run:
+      storeKitConfiguration: StoreKit/ACPlay.storekit
+  AnyPlay-tvOS:
+    build:
+      targets:
+        AnyPlay-tvOS: all
+    run:
+      storeKitConfiguration: StoreKit/ACPlay.storekit

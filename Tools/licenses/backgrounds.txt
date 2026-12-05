@@ -1,0 +1,19 @@
+======================================================================
+Home screen backgrounds
+======================================================================
+The built-in background images are still frames from two open films.
+They were cropped, scaled and compressed for use as backgrounds.
+The film makers do not endorse ACPlay.
+
+"Sol Levante" (2020), Netflix Open Content
+  Frames at 0:33, 1:11, 1:31, 2:25, 2:43, 2:45 (stone-orb, sky-bird, volcano, cosmos, planet-rise, sunset-branches)
+  License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+  https://creativecommons.org/licenses/by/4.0/
+  Source: https://opencontent.netflix.com/
+
+"Sintel" (2010), (c) copyright Blender Foundation | www.sintel.org
+  Frames 3701, 7101, 8201, 16601 (city, ruins, sunset-tower, cliff)
+  License: Creative Commons Attribution 3.0 (CC BY 3.0)
+  https://creativecommons.org/licenses/by/3.0/
+  Source: https://durian.blender.org/sharing/
+

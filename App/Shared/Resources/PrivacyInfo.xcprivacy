@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- ACPlay 隐私清单（iOS / tvOS / macOS 共用，11-20）。
+     依据：nm 检查编译产物中实际引用的需说明理由的 API（release/CODE_CHANGES_FOR_LAUNCH.md 第 3 项）——
+     NSUserDefaults（设置、背景选择等，只在本 App 内读写 → CA92.1）；
+     stat / fstat（打包进来的 C 库 libevent、curl、Mbed TLS 读本 App 容器内的文件 → C617.1）。
+     没有用到系统启动时间、磁盘空间、活动键盘等其他类别。不跟踪用户，不收集数据（串流只在设备和用户自己的主机之间）。
+     以后加新的依赖或系统 API，要重新用 nm 核对一遍。 -->
+<plist version="1.0">
+<dict>
+	<key>NSPrivacyTracking</key>
+	<false/>
+	<key>NSPrivacyTrackingDomains</key>
+	<array/>
+	<key>NSPrivacyCollectedDataTypes</key>
+	<array/>
+	<key>NSPrivacyAccessedAPITypes</key>
+	<array>
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategoryUserDefaults</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<string>CA92.1</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategoryFileTimestamp</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array>
+				<string>C617.1</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>

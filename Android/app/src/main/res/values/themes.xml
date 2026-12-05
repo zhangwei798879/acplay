@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 窗口底色用流光背景的底色，启动时不闪白；colorPrimary 是电视启动动画的颜色 -->
+    <style name="Theme.ACPlay" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/ac_base</item>
+        <item name="android:colorPrimary">@color/ac_accent</item>
+        <item name="android:windowAllowReturnTransitionOverlap">true</item>
+        <item name="android:windowAllowEnterTransitionOverlap">true</item>
+    </style>
+</resources>

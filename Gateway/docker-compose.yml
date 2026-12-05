@@ -1,0 +1,18 @@
+# 家里的 NAS（飞牛 / 群晖 / Unraid）上：设置口令后 docker compose up -d
+# 口令二选一：同目录 .env 文件里写 ACPLAY_TOKEN=...（推荐，权限设 600），或直接改下面的默认值
+# 必须 host 网络：网关要在局域网里广播找主机、给主机发唤醒包
+services:
+  acplay-gateway:
+    build:
+      context: .
+      args:
+        BASE: ${ACPLAY_BASE_IMAGE:-python:3.12-alpine}
+    image: acplay-gateway:local
+    container_name: acplay-gateway
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      ACPLAY_TOKEN: ${ACPLAY_TOKEN:-改成你自己的口令（至少 16 个字符）}
+      ACPLAY_PORT: "9310"
+      # 隧道端口（UDP，V0 远程直连）；设成 "0" 关闭
+      ACPLAY_TUNNEL_PORT: "9311"

@@ -1,0 +1,6 @@
+[submodule "ChiakiCore/chiaki-ng"]
+	path = ChiakiCore/chiaki-ng
+	url = https://github.com/streetpea/chiaki-ng.git
+[submodule "ThirdParty/moonlight-common-c"]
+	path = ThirdParty/moonlight-common-c
+	url = https://github.com/moonlight-stream/moonlight-common-c.git

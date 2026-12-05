@@ -1,0 +1,58 @@
+{
+  "appPolicies": {
+    "eula": "",
+    "policies": [
+      {
+        "locale": "en_US",
+        "policyText": "",
+        "policyURL": ""
+      }
+    ]
+  },
+  "identifier": "4C1D7A52",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "6.99",
+      "familyShareable": true,
+      "internalID": "7A1C0001",
+      "localizations": [
+        {
+          "description": "1080p and HEVC streaming, PC streaming, on all your Apple devices.",
+          "displayName": "ACPlay Pro",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.zhangwei.acplay.pro",
+      "referenceName": "ACPlay Pro",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.0",
+      "familyShareable": false,
+      "internalID": "7A1C0002",
+      "localizations": [
+        {
+          "description": "Try every ACPlay Pro feature free for 7 days.",
+          "displayName": "7-day Trial",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.zhangwei.acplay.trial7",
+      "referenceName": "7-day Trial",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_developerTeamID": "",
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "USA",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}

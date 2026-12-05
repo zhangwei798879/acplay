@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  家里 NAS 上的 ACPlay 网关只提供 HTTP（局域网 IP / Tailscale / 用户自己的域名，事先不知道是哪个），
+  安卓 9 起默认禁止明文 HTTP，必须放行，否则"远程连接"永远显示连不上（11-15 模拟器实测）。
+  串流本身不走 HTTP，不受影响。以后网关支持 HTTPS 再收紧。
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>
