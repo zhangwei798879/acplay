@@ -60,6 +60,24 @@ struct ProView: View {
 
     @ViewBuilder
     private var actions: some View {
+        #if DEBUG
+        // 调试：-AnyPlayIAPPreview '$6.99' 商店还给不出商品时，按正式版同样的样式画出两个购买按钮（内购审核截图用，按钮不连商店）
+        if store.proProduct == nil, let price = UserDefaults.standard.string(forKey: "AnyPlayIAPPreview") {
+            HStack(spacing: 20) {
+                Button {} label: { Text("解锁 Pro（\(price)）").bold() }
+                    .buttonStyle(.borderedProminent)
+                Button("免费试用 7 天") {}
+            }
+        } else {
+            liveActions
+        }
+        #else
+        liveActions
+        #endif
+    }
+
+    @ViewBuilder
+    private var liveActions: some View {
         if let product = store.proProduct {
             HStack(spacing: 20) {
                 Button {

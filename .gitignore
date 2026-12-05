@@ -8,3 +8,4 @@ dist/
 
 # 商店截图原图（PNG 共约 220 MB）只放在磁盘上给上架对话上传，不进仓库；说明见 release/screenshots/README.md
 release/screenshots/**/*.png
+release/iap_review/*.png
