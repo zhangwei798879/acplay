@@ -98,6 +98,8 @@ fun HomeScreen(
     var background by remember { mutableStateOf(HomeBackgrounds.load(context)) }
     var backgroundStamp by remember { mutableStateOf(CustomBackground.stamp(context)) }
     var pickingBackground by remember { mutableStateOf(openBackgroundUpload) }
+    var showAbout by remember { mutableStateOf(false) }
+    if (showAbout) AboutDialog { showAbout = false }
     if (pickingBackground) {
         BackgroundDialog(
             background,
@@ -130,6 +132,9 @@ fun HomeScreen(
                         R.string.add_host_manually -> onAddHost()
                         R.string.gateway_title -> onGateway()
                         R.string.background -> pickingBackground = true
+                        // 反馈：和苹果版一样引到支持页（页上有邮箱和常见问题）
+                        R.string.feedback -> AppLinks.open(context, AppLinks.support(context))
+                        R.string.about -> showAbout = true
                         else -> todo()
                     }
                 })
@@ -210,7 +215,8 @@ private fun MoreMenu(onPick: (Int) -> Unit) {
             Text(stringResource(R.string.more), color = Color.White)
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            listOf(R.string.add_host_manually, R.string.gateway_title, R.string.add_pc, R.string.controller_test, R.string.background, R.string.feedback, R.string.about).forEach { res ->
+            // 12-11：添加电脑、手柄测试安卓版还没做，先不显示（留到后续版本）
+            listOf(R.string.add_host_manually, R.string.gateway_title, R.string.background, R.string.feedback, R.string.about).forEach { res ->
                 DropdownMenuItem(text = { Text(stringResource(res)) }, onClick = { open = false; onPick(res) })
             }
         }

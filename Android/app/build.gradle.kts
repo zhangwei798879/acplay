@@ -17,13 +17,13 @@ android {
     // 首页内置背景图和苹果版共用一份（App/Shared/Resources/Backgrounds）
     sourceSets["main"].assets.srcDir("../../App/Shared/Resources/Backgrounds")
     compileSdk = 36
-    // 和苹果版一样先用占位 ID，正式值上架时定
+    // 12-11 定：Play 包名 com.zhangwei.acplay（与苹果 com.zhangwei.acplay.ios 同前缀），上传后不能再改
     defaultConfig {
-        applicationId = "com.example.anyplay"
+        applicationId = "com.zhangwei.acplay"
         minSdk = 23  // 店里小米电视是 Android 6.0（11-12 实测）
         targetSdk = 36
         versionCode = 1
-        versionName = "0.1.0"
+        versionName = "1.0"
         externalNativeBuild {
             cmake {
                 // 和上游安卓版相同的 chiaki 编译选项

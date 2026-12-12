@@ -1,0 +1,12 @@
+Android-only components
+=======================
+
+The Android version of ACPlay also includes the following libraries, all
+licensed under the Apache License, Version 2.0 (full text below, in the
+Apache License section of the shared license list):
+
+- Oboe — Copyright The Android Open Source Project (https://github.com/google/oboe)
+- ZXing core — Copyright ZXing authors (https://github.com/zxing/zxing)
+- ZXing Android Embedded — Copyright JourneyApps (https://github.com/journeyapps/zxing-android-embedded)
+- AndroidX / Jetpack Compose — Copyright The Android Open Source Project (https://developer.android.com/jetpack)
+- Kotlin standard library — Copyright JetBrains s.r.o. and Kotlin contributors (https://kotlinlang.org)

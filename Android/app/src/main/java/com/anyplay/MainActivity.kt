@@ -291,7 +291,7 @@ class MainActivity : ComponentActivity() {
             saved.alias ?: remote[saved.mac.uppercase()]?.name ?: saved.nickname, justWoke, viaTunnel))
     }
 
-    /** 调试：adb shell am start -n com.example.anyplay/com.anyplay.MainActivity --ez demoHosts true
+    /** 调试：adb shell am start -n com.zhangwei.acplay/com.anyplay.MainActivity --ez demoHosts true
      *  用假主机把卡片画出来（截图检查样式用），和苹果版的 -AnyPlayOpenSheet 一样只在 Debug 版有效 */
     private val demoHosts = listOf(
         DiscoveryHost(DiscoveryHost.State.READY, 997U, "192.168.1.50", null, "00030010", "Living Room", "PS5", "demo1", null, null),

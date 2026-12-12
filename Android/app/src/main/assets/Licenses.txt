@@ -1,0 +1,1 @@
+../../../../../App/Shared/Resources/Licenses.txt

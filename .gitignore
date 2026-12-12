@@ -10,3 +10,5 @@ dist/
 release/screenshots/**/*.png
 release/iap_review/*.png
 release/review_video/*.mp4
+release/android/*.png
+release/android/*.aab

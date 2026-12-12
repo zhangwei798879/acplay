@@ -148,4 +148,19 @@
     <string name="bg_upload_timeout">已超过 10 分钟，上传已关闭。需要的话重新点“扫码上传”</string>
     <string name="bg_upload_again">再传一张</string>
     <string name="bg_upload_browser_hint">iPhone 用 Edge、Chrome 等浏览器打不开时：在 设置 → 隐私与安全性 → 本地网络 里允许这个浏览器，或改用 Safari。</string>
+    <!-- 12-11 关于 / 反馈（对齐苹果版 c6b9174） -->
+    <string name="site_suffix">-zh</string>
+    <string name="about_title">关于 ACPlay</string>
+    <string name="about_version">版本 %1$s</string>
+    <string name="about_license">ACPlay 是开源软件，以 GNU Affero 通用公共许可证 3.0（AGPL-3.0）发布。串流协议基于开源项目 chiaki-ng。</string>
+    <string name="about_source">源代码已公开：%1$s</string>
+    <string name="about_privacy_url">隐私政策：%1$s</string>
+    <string name="about_support_url">支持：%1$s</string>
+    <string name="about_trademark">ACPlay 与 Sony Interactive Entertainment 无关，也未获其认可。PlayStation、PS4、PS5 是其各自所有者的商标。</string>
+    <string name="privacy_policy">隐私政策</string>
+    <string name="support">支持</string>
+    <string name="source_code">源代码</string>
+    <string name="open_source_licenses">开源许可</string>
+    <string name="licenses_missing">（许可文件缺失）</string>
+    <string name="no_browser">这台设备没有浏览器。请在手机或电脑上打开 %1$s</string>
 </resources>

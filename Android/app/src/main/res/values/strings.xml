@@ -148,4 +148,19 @@
     <string name="bg_upload_timeout">Upload closed after 10 minutes. Tap Upload via QR again if you need it.</string>
     <string name="bg_upload_again">Upload another</string>
     <string name="bg_upload_browser_hint">If the page won\'t open in Edge, Chrome or another browser on iPhone, allow that browser in Settings → Privacy &amp; Security → Local Network, or use Safari.</string>
+    <!-- 12-11 关于 / 反馈（对齐苹果版 c6b9174） -->
+    <string name="site_suffix"></string>
+    <string name="about_title">About ACPlay</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_license">ACPlay is open-source software released under the GNU Affero General Public License v3.0 (AGPL-3.0). Its streaming protocol is based on the open-source project chiaki-ng.</string>
+    <string name="about_source">Source code (public): %1$s</string>
+    <string name="about_privacy_url">Privacy Policy: %1$s</string>
+    <string name="about_support_url">Support: %1$s</string>
+    <string name="about_trademark">ACPlay is not affiliated with or endorsed by Sony Interactive Entertainment. PlayStation, PS4 and PS5 are trademarks of their respective owners.</string>
+    <string name="privacy_policy">Privacy Policy</string>
+    <string name="support">Support</string>
+    <string name="source_code">Source Code</string>
+    <string name="open_source_licenses">Open-Source Licenses</string>
+    <string name="licenses_missing">(License file missing)</string>
+    <string name="no_browser">No browser on this device. Open %1$s on your phone or computer.</string>
 </resources>

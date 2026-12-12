@@ -148,4 +148,19 @@
     <string name="bg_upload_timeout">Envoi fermé après 10 minutes. Touchez de nouveau Envoyer par QR code si besoin.</string>
     <string name="bg_upload_again">Envoyer un autre</string>
     <string name="bg_upload_browser_hint">Si la page ne s\'ouvre pas dans Edge, Chrome ou un autre navigateur sur iPhone, autorisez ce navigateur dans Réglages → Confidentialité et sécurité → Réseau local, ou utilisez Safari.</string>
+    <!-- 12-11 关于 / 反馈（对齐苹果版 c6b9174） -->
+    <string name="site_suffix">-fr</string>
+    <string name="about_title">À propos d’ACPlay</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_license">ACPlay est un logiciel libre publié sous la licence publique générale GNU Affero v3.0 (AGPL-3.0). Son protocole de diffusion repose sur le projet libre chiaki-ng.</string>
+    <string name="about_source">Code source (public) : %1$s</string>
+    <string name="about_privacy_url">Politique de confidentialité : %1$s</string>
+    <string name="about_support_url">Assistance : %1$s</string>
+    <string name="about_trademark">ACPlay n’est ni affiliée à Sony Interactive Entertainment ni approuvée par elle. PlayStation, PS4 et PS5 sont des marques de leurs propriétaires respectifs.</string>
+    <string name="privacy_policy">Politique de confidentialité</string>
+    <string name="support">Assistance</string>
+    <string name="source_code">Code source</string>
+    <string name="open_source_licenses">Licences open source</string>
+    <string name="licenses_missing">(Fichier de licences manquant)</string>
+    <string name="no_browser">Aucun navigateur sur cet appareil. Ouvrez %1$s sur votre téléphone ou ordinateur.</string>
 </resources>
