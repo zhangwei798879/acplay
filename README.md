@@ -2,6 +2,8 @@
 
 ACPlay streams games from your own console or PC to iPhone, iPad, Apple TV, Mac and Android on your home network, with optional remote play through a gateway you run yourself.
 
+[![Download on the App Store](https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg)](https://apps.apple.com/app/id6842929050)
+
 This repository is the complete corresponding source of the ACPlay apps, published under the **GNU Affero General Public License v3.0** (see `LICENSE`). ACPlay builds on these open-source projects, included as git submodules:
 
 - [chiaki-ng](https://github.com/streetpea/chiaki-ng) (AGPL-3.0): console remote-play protocol
