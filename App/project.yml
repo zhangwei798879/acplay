@@ -13,8 +13,8 @@ settings:
     DEVELOPMENT_TEAM: EXY3732H85        # 付费团队（11-28 起）；不要再用免费个人团队 33A98HVXXQ（release/IOS_BUNDLE_ID_CHANGE.md）
     CODE_SIGN_STYLE: Automatic
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "1.0"     # 首发；须与 App Store Connect 里的版本号 1.0 一致（12-04 从 1.0.0 改）
-    CURRENT_PROJECT_VERSION: "3"   # 构建号：tvOS 1、iOS 2 已上传（12-05）；12-05 关于页补源码与隐私链接后 iOS / tvOS 都用 3
+    MARKETING_VERSION: "1.0.2"   # 12-14 1.0.2：商店副标题/关键词更新 + StoreKit 评分弹窗
+    CURRENT_PROJECT_VERSION: "5"   # 12-14 1.0.2 iOS / tvOS 构建 5
     PRODUCT_NAME: AnyPlay
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES
     SWIFT_EMIT_LOC_STRINGS: YES

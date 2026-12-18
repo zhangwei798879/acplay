@@ -143,6 +143,15 @@ struct HomeView: View {
                 #endif
                 default: break
                 }
+                #if !os(tvOS)
+                // 调试：-AnyPlayDebugReviewPrompt YES 启动后在首页触发一次系统评分弹窗（截图验收用）
+                if UserDefaults.standard.bool(forKey: "AnyPlayDebugReviewPrompt") {
+                    Task {
+                        try? await Task.sleep(for: .seconds(1))
+                        requestReview()
+                    }
+                }
+                #endif
                 // 调试：-AnyPlayGatewayFile <json 文件> 写入网关配置（自动化测试用，口令不出现在命令行）
                 if let path = UserDefaults.standard.string(forKey: "AnyPlayGatewayFile"),
                    let data = FileManager.default.contents(atPath: path),

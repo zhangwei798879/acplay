@@ -10,10 +10,20 @@ final class LaunchPolishTests: XCTestCase {
     }
 
     func testReviewAskedOnThirdSuccessfulStreamOnly() {
-        XCTAssertFalse(ReviewPrompt.recordEnd(streamedFor: 300, isError: false, defaults: defaults))
-        XCTAssertFalse(ReviewPrompt.recordEnd(streamedFor: 300, isError: false, defaults: defaults))
-        XCTAssertTrue(ReviewPrompt.recordEnd(streamedFor: 300, isError: false, defaults: defaults), "第 3 次请求")
-        XCTAssertFalse(ReviewPrompt.recordEnd(streamedFor: 300, isError: false, defaults: defaults), "只请求一次")
+        XCTAssertFalse(ReviewPrompt.recordEnd(streamedFor: 300, isError: false, defaults: defaults, version: "1.0.2"))
+        XCTAssertFalse(ReviewPrompt.recordEnd(streamedFor: 300, isError: false, defaults: defaults, version: "1.0.2"))
+        XCTAssertTrue(ReviewPrompt.recordEnd(streamedFor: 300, isError: false, defaults: defaults, version: "1.0.2"), "第 3 次请求")
+        XCTAssertFalse(ReviewPrompt.recordEnd(streamedFor: 300, isError: false, defaults: defaults, version: "1.0.2"), "同一版本只请求一次")
+    }
+
+    func testReviewPromptsOncePerVersionAcrossUpdates() {
+        XCTAssertFalse(ReviewPrompt.recordEnd(streamedFor: 300, isError: false, defaults: defaults, version: "1.0.1"))
+        XCTAssertFalse(ReviewPrompt.recordEnd(streamedFor: 300, isError: false, defaults: defaults, version: "1.0.1"))
+        XCTAssertTrue(ReviewPrompt.recordEnd(streamedFor: 300, isError: false, defaults: defaults, version: "1.0.1"))
+        XCTAssertFalse(ReviewPrompt.recordEnd(streamedFor: 300, isError: false, defaults: defaults, version: "1.0.1"))
+        // 升级到 1.0.2 后，新版本可再次触发一次，然后同版本不再触发
+        XCTAssertTrue(ReviewPrompt.recordEnd(streamedFor: 300, isError: false, defaults: defaults, version: "1.0.2"))
+        XCTAssertFalse(ReviewPrompt.recordEnd(streamedFor: 300, isError: false, defaults: defaults, version: "1.0.2"))
     }
 
     func testFailedOrShortStreamsDoNotCount() {
